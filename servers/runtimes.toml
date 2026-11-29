@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # Runtimes for the servers that bring their own: a JDK for Nukkit and PowerNukkitX, PocketMine's PHP build for
-# PocketMine-MP. Each server version names the runtime it uses (`runtime` in servers/<server>/server.toml).
+# PocketMine-MP, the .NET runtime for DaemonMC. Each server version names the runtime it uses (`runtime` in servers/<server>/server.toml).
 # Runtimes are unpacked once into the cache and used read-only.
 #
 # Besides url, sha256, size and executables, a platform table names paths inside the archive that the adapters use.
@@ -56,6 +56,26 @@ home = "jdk-25.0.4.1+1"
 java = "jdk-25.0.4.1+1/bin/java"
 javac = "jdk-25.0.4.1+1/bin/javac"
 jcmd = "jdk-25.0.4.1+1/bin/jcmd"
+
+# The .NET 10 runtime (Microsoft.NETCore.App only), for DaemonMC, whose release is a framework-dependent single-file
+# build. The apphost finds it through DOTNET_ROOT, which the adapter sets to the unpacked folder.
+[artifacts.version."dotnet-10.0.15"]
+release = "10.0.15"
+
+[artifacts.version."dotnet-10.0.15".windows]
+url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.15/dotnet-runtime-10.0.15-win-x64.zip"
+sha256 = "c9f219ad2ec570478f4b1950ae56f88a48e76cabba75e7f54764a1d8a9009e87"
+size = 36980907
+source = "web"
+dotnet = "dotnet.exe"
+
+[artifacts.version."dotnet-10.0.15".linux]
+url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.15/dotnet-runtime-10.0.15-linux-x64.tar.gz"
+sha256 = "6fd6f9029008e0985271f3bd285de9efe249e38438cd2ea431e3f8a5b2420815"
+size = 36659264
+source = "web"
+executables = ["dotnet"]
+dotnet = "dotnet"
 
 # PHP 8.2 as PocketMine-MP 5 needs it (pmmpthread, leveldb, chunkutils2 and the other extensions), from PocketMine's
 # PHP-Binaries build 524. The pm5-php-8.2-latest tag points at the same files but moves; this one does not.

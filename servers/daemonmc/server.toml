@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: Apache-2.0
+
+schema = 1
+server = "daemonmc"
+
+# What `bbench run` measures when it is given no tag.
+[benchmark]
+version = "1.0.47-beta"
+
+# DaemonMC releases from GitHub: a framework-dependent single-file build per platform, DaemonMC.exe and DaemonMC.
+# `runtime` names the .NET runtime in servers/runtimes.toml.
+[artifacts]
+source = "github"
+
+[artifacts.version."1.0.47-beta"]
+protocol = 2225
+minecraft = "1.26.60"
+runtime = "dotnet-10.0.15"
+
+[artifacts.version."1.0.47-beta".windows]
+url = "https://github.com/TeamDeamonMC/DaemonMC/releases/download/1.0.47-beta/DaemonMC.exe"
+sha256 = "3d18ed8511e482b6d8f76ea72147988ed898e1b91fbd30b64a1864143ff2c8c3"
+size = 28876238
+
+[artifacts.version."1.0.47-beta".linux]
+url = "https://github.com/TeamDeamonMC/DaemonMC/releases/download/1.0.47-beta/DaemonMC"
+sha256 = "8362acce371f829f7968261e023683b4bb2469aa424d7e80c13a907f1e4ccf81"
+size = 28834173
