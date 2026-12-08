@@ -1,0 +1,47 @@
+# Synthetic console lines in DaemonMC's format, one per dialect role (roles as in bds.toml). Log lines are
+# `[LEVEL] text`; the startup banner has no prefix. Lines from BenchHelper.cs are logged the same way.
+# daemonmc-session.log is a whole synthetic session in the same format.
+adapter = "daemonmc"
+
+[[sample]]
+role = "ready"
+line = "[INFO] Type /help to see available commands"
+
+[[sample]]
+role = "version"
+line = '|_____/ \_||_|\____)_|_|_|\___/|_| |_|_||_||_|\______) 1.0.47-beta'
+value = "1.0.47-beta"
+
+[[sample]]
+role = "player_in_world"
+line = "[INFO] Player spawned: a00"
+value = "a00"
+
+[[sample]]
+role = "tick"
+line = "[INFO] Gametime is 103"
+value = 103
+
+[[sample]]
+role = "level"
+line = "[WARN] World Worlds/bench.mcworld not found. Creating new flat world..."
+value = "warn"
+
+[[sample]]
+role = "level"
+line = "[ERROR] No player named a99 is in a world"
+value = "error"
+
+[[sample]]
+role = "level"
+line = "[DEBUG] a00 has been added to server players with EntityID 10"
+value = "debug"
+
+[[sample]]
+role = "strip"
+line = "[INFO] position: a00 1280.00 300.00 1280.00 0"
+value = "position: a00 1280.00 300.00 1280.00 0"
+
+[[sample]]
+role = "not_benign"
+line = "[ERROR] Server experienced fatal crash. Check CrashDump_2026_01_01-12_00_00.txt for details."

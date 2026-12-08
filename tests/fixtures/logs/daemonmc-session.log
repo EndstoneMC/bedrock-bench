@@ -1,0 +1,30 @@
+ _____                                ______   ______
+(____ \                              |  ___ \ / _____)
+ _   \ \ ____  ____ ____   ___  ____ | | _ | | /
+| |   | / _  |/ _  )    \ / _ \|  _ \| || || | |
+| |__/ ( ( | ( (/ /| | | | |_| | | | | || || | \_____
+|_____/ \_||_|\____)_|_|_|\___/|_| |_|_||_||_|\______) 1.0.47-beta
+
+[INFO] Setting up server for 10 players with Minecraft 1.26.60
+[INFO] Loading config: DaemonMC.yaml
+[WARN] World Worlds/bench.mcworld not found. Creating new flat world...
+[INFO] Loading world: Worlds\bench.mcworld
+[INFO] Loading plugin: Plugins\BenchHelper.cs - BenchHelper v1.0.0
+[INFO] [BenchHelper] loaded: gametime, positions, tp
+
+[INFO] Type /help to see available commands
+[INFO] Gametime is 3
+[INFO] Player spawned: a00
+[INFO] Teleported a00 to 1280, 300, 1280
+[INFO] Gametime is 103
+[INFO] Player spawned: a01
+[INFO] Teleported a01 to 1920, 300, 1280
+[INFO] positions: 2
+[INFO] position: a00 1280.00 300.00 1280.00 0
+[INFO] position: a01 1920.00 300.00 1280.00 0
+[ERROR] No player named a99 is in a world
+[INFO] Gametime is 203
+
+[INFO] Shutting down...
+[INFO] Unloading plugins...
+[INFO] Plugins successfully unloaded.

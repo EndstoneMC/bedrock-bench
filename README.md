@@ -25,6 +25,7 @@ are in bold.
 | [PowerNukkitX](https://github.com/PowerNukkitX/PowerNukkitX) | Java | `powernukkitx@3.0.6`<br>**`powernukkitx@nightly.fcdc68a`** | [`servers/powernukkitx/`](servers/powernukkitx/) | The nightly runs on JDK 25. Upstream replaces the nightly jar with every build, so keep a copy for `--artifact-dir`. |
 | [Allay](https://github.com/AllayMC/Allay) | Java | **`allay@0.14.0`** | [`servers/allay/`](servers/allay/) | Speaks protocol 1001, so it needs the [protocol 1001 bot](bots/README.md#protocol-1001). |
 | [Dragonfly](https://github.com/df-mc/dragonfly) | Go | **`dragonfly@0.11.6`** | [`servers/dragonfly/`](servers/dragonfly/) | Built from source, so it needs Go 1.26 or newer. |
+| [DaemonMC](https://github.com/TeamDeamonMC/DaemonMC) | C# | **`daemonmc@1.0.47-beta`** | [`servers/daemonmc/`](servers/daemonmc/) | Runs on .NET 10 |
 | [Chorus](https://github.com/bedrock-crustaceans/chorus) | Rust | **`chorus@7fc446a`** | [`servers/chorus/`](servers/chorus/) | Built from source with Rust 1.95.0 |
 
 Evaluated, not supported: [MiNET](https://github.com/NiclasOlofsson/MiNET) (needs a NetherNet bot),
@@ -32,8 +33,8 @@ Evaluated, not supported: [MiNET](https://github.com/NiclasOlofsson/MiNET) (need
 [SerenityJS](https://github.com/SerenityJS/serenity) (protocol 975, rejects the bots' login and stalls without console
 input) and [Sculk](https://github.com/sculkmp/Sculk) (discontinued, a login and chat skeleton with no world).
 
-PocketMine-MP, Altay, Nukkit, Nukkit-MOT, PowerNukkitX and Allay run on the PHP and JDK builds pinned in
-[`servers/runtimes.toml`](servers/runtimes.toml). To add a server, see
+PocketMine-MP, Altay, Nukkit, Nukkit-MOT, PowerNukkitX, Allay and DaemonMC run on the PHP, JDK and .NET builds pinned
+in [`servers/runtimes.toml`](servers/runtimes.toml). To add a server, see
 [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md#adding-a-server).
 
 ## Installation

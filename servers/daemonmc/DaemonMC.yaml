@@ -1,0 +1,19 @@
+# Fixed server name, as on every server.
+serverName: bedrock-bench
+# Fixed world name; Worlds/<name>.mcworld is checked before launch.
+spawnWorld: {{ workload.world.level_name }}
+# Room for every bot.
+maxOnline: "{{ workload.server.max_players }}"
+# Same game mode on every server.
+defaultGamemode: {{ workload.server.gamemode }}
+# Same view distance on every server.
+drawDistance: {{ workload.server.view_distance }}
+# Port from the machine profile, away from 19132 so a local game cannot collide.
+port: {{ run.port }}
+# The bots log in offline with self-signed identities.
+xboxAuth: false
+# The bots connect over RakNet.
+netherNet: false
+rakNet: true
+# zlib, as BDS and the other servers compress.
+compression: zlib
