@@ -121,6 +121,17 @@ def test_bot_args_compat_flags_are_allowlisted() -> None:
         bots.bot_args(params, addr="127.0.0.1:1", csg=False, compat_flags=["-walk=none"])
 
 
+def test_bot_args_spell_out_the_transport() -> None:
+    params = WORKLOAD.bots
+    plain = bots.bot_args(params, addr="127.0.0.1:1", csg=False)
+    nethernet = bots.bot_args(params, addr="127.0.0.1:1", csg=False, transport="nethernet")
+    assert plain[plain.index("-transport") + 1] == "raknet"
+    assert nethernet[nethernet.index("-transport") + 1] == "nethernet"
+    assert [a for a in plain if a != "raknet"] == [a for a in nethernet if a != "nethernet"]
+    with pytest.raises(ConfigError, match="transport"):
+        bots.bot_args(params, addr="127.0.0.1:1", csg=False, transport="quic")
+
+
 # --------------------------------------------------------------------------------------------------------------------
 # Targets, paths, release metadata
 # --------------------------------------------------------------------------------------------------------------------

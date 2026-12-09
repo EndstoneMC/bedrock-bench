@@ -98,6 +98,9 @@ Find out from the server's documentation or source:
 
 - **Protocol.** The bots speak protocol 2225 (`loadbot`), 2193 (`legacy2193`) and 1001 (`legacy1001`). Another
   protocol needs a bot first ([bots/README.md](../bots/README.md#protocol-1001)).
+- **Transport.** The bots join over RakNet. A server that no longer accepts it sets `transport = "nethernet"` in its
+  version table: the bots then join over NetherNet, offering through the server's HTTP signaling endpoint on its game
+  port, and its runs are flagged `bot_transport_differs`.
 - **Offline login.** The bots log in without Xbox authentication, so the server needs a switch for that.
 - **A tick counter.** A console command that prints a counter that advances once per executed tick
   ([rule R8](../docs/methodology.md#rules)). World time and day time do not qualify. Without one, a helper adds it.
@@ -140,6 +143,7 @@ source = "github"                  # mojang, pypi, github, maven, web, build or 
 [artifacts.version."1.4.2"]
 protocol = 2225                    # picks the bot
 runtime = "jdk-21.0.12.1"          # plain keys are for the adapter: runtime, commit, bds, python, ...
+# transport = "nethernet"          # only for a server without RakNet
 
 [artifacts.version."1.4.2".any]    # or .windows and .linux
 url = "https://github.com/example/server/releases/download/1.4.2/server.jar"
@@ -150,11 +154,11 @@ size = 0                           # bytes
 - **`[benchmark]`.** `version` is the tag a default session runs. Endstone also sets the `bds` build it runs on and
   its `python`. `include = false` with a one-line `reason` leaves the server out of a default session. Keep it for
   real blockers, such as the bots failing to decode what the server sends.
-- **`[artifacts]`.** One table per version with `protocol` and whatever else the adapter reads, and one table per
-  platform (`windows`, `linux`, or `any` for a jar or a phar) with `url`, `sha256` and `size`, plus `executables` for
-  files that need the exec bit and `eula = "minecraft"` for a download behind the Minecraft EULA. Pin builds anyone
-  can download. A local build goes through `bbench smoke --artifact <path>`, and its runs are flagged
-  `unpublished_artifact`.
+- **`[artifacts]`.** One table per version with `protocol`, `transport` when the server has no RakNet, and whatever
+  else the adapter reads, and one table per platform (`windows`, `linux`, or `any` for a jar or a phar) with `url`,
+  `sha256` and `size`, plus `executables` for files that need the exec bit and `eula = "minecraft"` for a download
+  behind the Minecraft EULA. Pin builds anyone can download. A local build goes through
+  `bbench smoke --artifact <path>`, and its runs are flagged `unpublished_artifact`.
 
 Put a short comment above each table saying where its values come from.
 
