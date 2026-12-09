@@ -181,6 +181,7 @@ class FakeAdapter(ServerAdapter):
     family: ClassVar[str]
     platforms = frozenset({"windows", "linux"})
     protocol = 2225
+    transport = "raknet"
     tick_thread_rule = "first_created"
     crash_paths = ("crash_reports",)
 

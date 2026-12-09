@@ -26,6 +26,7 @@ are in bold.
 | [Allay](https://github.com/AllayMC/Allay) | Java | **`allay@0.14.0`** | [`servers/allay/`](servers/allay/) | Speaks protocol 1001, so it needs the [protocol 1001 bot](bots/README.md#protocol-1001). |
 | [Dragonfly](https://github.com/df-mc/dragonfly) | Go | **`dragonfly@0.11.6`** | [`servers/dragonfly/`](servers/dragonfly/) | Built from source, so it needs Go 1.26 or newer. |
 | [Chorus](https://github.com/bedrock-crustaceans/chorus) | Rust | **`chorus@7fc446a`** | [`servers/chorus/`](servers/chorus/) | Built from source with Rust 1.95.0 |
+| [Falcon](https://github.com/Falcon-MC/Falcon) | C++ | **`falcon@1.0.7`** | [`servers/falcon/`](servers/falcon/) | Accepts NetherNet only, so its bots join over NetherNet, flagged `bot_transport_differs`. |
 
 Evaluated, not supported: [MiNET](https://github.com/NiclasOlofsson/MiNET) (needs a NetherNet bot),
 [JSPrismarine](https://github.com/JSPrismarine/JSPrismarine) (protocol 748, client-authoritative movement),

@@ -5,7 +5,8 @@ every bot of a run. It writes events to stdout as JSON lines and takes commands 
 (`bedrock_bench/bots.py`) starts it, records the events in `bots.jsonl.gz` and stops it.
 
 Every server gets the same bot source and the same flags (rule R2 in
-[docs/methodology.md](../docs/methodology.md#rules)). The only flag an adapter may add is `-fake-xuid`.
+[docs/methodology.md](../docs/methodology.md#rules)). The only flag an adapter may add is `-fake-xuid`, and `-transport`
+comes from the server's version table.
 
 | Module | Purpose |
 |---|---|
@@ -72,12 +73,14 @@ loadbot -addr 127.0.0.1:19672 -n 4 -prefix a
 ```
 
 Type `quit` (or press Ctrl+C) to stop; the bot then prints its summaries and exits. Ending stdin also stops it. In a
-run, the harness builds the flags from the `[bots]` table of the config, `-n` from the config's bot count and `-csg`
-from its `[server]` table (see [`configs/spread.toml`](../configs/spread.toml)). `run.json` records the full argv.
+run, the harness builds the flags from the `[bots]` table of the config, `-n` from the config's bot count, `-csg`
+from its `[server]` table (see [`configs/spread.toml`](../configs/spread.toml)) and `-transport` from the server's
+version table. `run.json` records the full argv.
 
 | Flag | Default | Meaning |
 |---|---|---|
 | `-addr HOST:PORT` | required | Server address. There is no default port. |
+| `-transport` | `raknet` | `raknet`, or `nethernet`: offer through the server's HTTP signaling endpoint on the server port, with a self-signed identity. Byte counters stay at 0 on NetherNet. |
 | `-n` | 1 | Number of bots. |
 | `-prefix` | `b` | Name prefix; bots are named prefix + index with at least two digits (`a00`, `a07`, `a123`). |
 | `-stagger` | 300ms | Spacing between join starts. 100 bots take about 30 s to start. |

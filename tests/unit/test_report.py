@@ -197,6 +197,9 @@ class TestNotes:
         )
         assert flag_text("settle_capped", count=1, total=3, arm=arm).endswith("(in 1 of 3 runs)")
         assert flag_text("dropped", count=2, total=3, arm=arm).endswith("during steady (in 2 of 3 runs)")
+        assert flag_text("bot_transport_differs", count=3, total=3, arm=arm) == (
+            "the bots joined over NetherNet, not RakNet"
+        )
         assert flag_text("something_new", count=1, total=1, arm=arm) == "flag `something_new`"
 
     def test_availability(self) -> None:

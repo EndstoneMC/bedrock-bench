@@ -20,6 +20,7 @@ _FLAG_TEXT: dict[str, str] = {
     Flag.SETTLE_CAPPED: "the settle phase hit its time cap before chunk delivery slowed down{runs}",
     Flag.VIEWS_INCOMPLETE: "views were still incomplete when the settle phase ended{runs}",
     Flag.BOT_PROTOCOL_DIFFERS: "the bots used a build for a different client protocol{runs}",
+    Flag.BOT_TRANSPORT_DIFFERS: "the bots joined over NetherNet, not RakNet{runs}",
     Flag.DIFFERENT_BDS_BUILD: "the report has no run of the BDS build this server hosts ({bds})",
     Flag.UNPUBLISHED_ARTIFACT: "ran a local artifact instead of a pinned release{runs}",
     Flag.UNCLEAN_STOP: "the server crashed or exited with an error when stopped, after the measured windows{runs}",
