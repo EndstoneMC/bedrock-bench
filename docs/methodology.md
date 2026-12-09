@@ -12,7 +12,7 @@ Code and error messages cite these rules by number.
 | Rule | Statement | Enforcement |
 |---|---|---|
 | R1 | One workload config for every server in a session. Nothing in it changes per server. | `run.json` records the resolved config and its hash, and a report refuses runs with different hashes. |
-| R2 | One bot source with the same flags for every server. Only `-fake-xuid` may be added, for servers that need it. PocketMine-MP and Allay get the protocol 1001 build of the same bot, and LeviLamina the protocol 2193 build, flagged `bot_protocol_differs`. | Adapter contract test; report flag. |
+| R2 | One bot source with the same flags for every server. Only `-fake-xuid` may be added, for servers that need it. PocketMine-MP and Allay get the protocol 1001 build of the same bot, and LeviLamina the protocol 2193 build, flagged `bot_protocol_differs`. A server that no longer accepts RakNet names `transport = "nethernet"` in its version table, and its bots join over NetherNet, flagged `bot_transport_differs`. | Adapter contract test; report flag. |
 | R3 | The same server CPU set, bot CPU set, priority and JVM heap for every server in a session. | One machine profile per session; a report refuses mixed machine profiles. |
 | R4 | One measured run at a time, with continuous interference sampling. | Machine lock, idle gate, per-window foreign-load gate. |
 | R5 | A fresh server copy and a fresh world for every run. Nothing is edited in place. | Run directory layout, install tree hash, `world_fresh` gate. |
@@ -273,8 +273,8 @@ server and is never rerun (R9). Gates on a window the run never reached are skip
 exits 0.
 
 Flags never change the status but always appear next to the numbers: `settle_capped`, `views_incomplete`,
-`bot_protocol_differs`, `different_bds_build`, `unpublished_artifact`, `dropped` and `unclean_stop` (the server crashed,
-exited nonzero or had to be killed when stopped, after the measured windows).
+`bot_protocol_differs`, `bot_transport_differs`, `different_bds_build`, `unpublished_artifact`, `dropped` and
+`unclean_stop` (the server crashed, exited nonzero or had to be killed when stopped, after the measured windows).
 
 When the server dies or exits nonzero, the harness copies the last 200 log lines, and every file modified since the run
 started under the adapter's crash paths, into `crash/`.
@@ -397,7 +397,10 @@ bot behaviour lives in one Go module, `bots/core`, and each protocol gets a thin
 versions of gophertunnel into one module: `bots/loadbot` for the current protocol, `bots/legacy2193` for LeviLamina
 and `bots/legacy1001` for PocketMine-MP and Allay. Every server gets the same flags (R2). Adapters may add only
 `-fake-xuid`, which the contract test enforces, and a server's needs are met with that flag or with config, never by
-changing what the bot does for one server. Patches follow [bots/README.md](../bots/README.md#patches).
+changing what the bot does for one server. The transport is the one exception: a server that dropped RakNet gets
+`-transport nethernet` from its version table, the bots do the same work over NetherNet, and the report flags the runs
+`bot_transport_differs`, since the server then also pays for DTLS and SCTP. Patches follow
+[bots/README.md](../bots/README.md#patches).
 
 ### No composite score
 

@@ -31,12 +31,13 @@ from bedrock_bench.adapters.base import (
     check_tick_rule,
     format_coord,
     pinned_protocol,
+    pinned_transport,
     quote_player,
 )
 from bedrock_bench.adapters.bdsfamily import BdsFamily
 from bedrock_bench.adapters.standalone import StandaloneServer
 from bedrock_bench.config import ConfigError, project_root
-from bedrock_bench.model import Layout, Machine, ThreadInfo, WorldInfo
+from bedrock_bench.model import TRANSPORTS, Layout, Machine, ThreadInfo, WorldInfo
 from bedrock_bench.workload import Workload
 from fakes import fake_server
 from fakes.bench import fake_workload, register_entry_point
@@ -144,6 +145,39 @@ def test_pinned_versions_speak_a_bot_protocol(cls: type[ServerAdapter]) -> None:
     for version in pinned_versions(cls):
         protocol = cls(config.arm_from_ref(f"{cls.name}@{version}"), config.default_machine()).protocol
         assert protocol in BOT_PROTOCOLS, f"{cls.name}@{version}: no bot build speaks protocol {protocol}"
+
+
+@every_adapter
+def test_pinned_versions_name_a_bot_transport(cls: type[ServerAdapter]) -> None:
+    for version in pinned_versions(cls):
+        transport = cls(config.arm_from_ref(f"{cls.name}@{version}"), config.default_machine()).transport
+        assert transport in TRANSPORTS, f"{cls.name}@{version}: the bots cannot join over {transport!r}"
+
+
+def test_pinned_transport_is_raknet_unless_the_version_table_says_otherwise(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    folder = tmp_path / "servers" / "demo"
+    folder.mkdir(parents=True)
+    monkeypatch.setenv(config.ENV_ROOT, str(tmp_path))
+
+    def pin(line: str) -> None:
+        (folder / "server.toml").write_text(
+            'schema = 1\nserver = "demo"\n\n[benchmark]\nversion = "1.0.0"\n\n[artifacts]\nsource = "github"\n\n'
+            f'[artifacts.version."1.0.0"]\nprotocol = 2225\n{line}\n\n'
+            '[artifacts.version."1.0.0".any]\nurl = "https://example.com/demo"\n',
+            encoding="utf-8",
+        )
+
+    pin("")
+    assert pinned_transport("demo", "1.0.0") == "raknet"
+    pin('transport = "nethernet"')
+    assert pinned_transport("demo", "1.0.0") == "nethernet"
+    pin('transport = "quic"')
+    with pytest.raises(ConfigError, match="transport"):
+        pinned_transport("demo", "1.0.0")
+    with pytest.raises(ConfigError, match="not pinned"):
+        pinned_transport("demo", "2.0.0")
 
 
 @real_adapters

@@ -52,7 +52,7 @@ from bedrock_bench.console import Console
 from bedrock_bench.grid import cell, verify_spread
 from bedrock_bench.metrics import WINDOW_MARKS
 from bedrock_bench.metrics.cpu import normalize_name
-from bedrock_bench.model import Flag, Layout, LogLine, Machine, Placement, PlayerPos
+from bedrock_bench.model import TRANSPORTS, Flag, Layout, LogLine, Machine, Placement, PlayerPos
 from bedrock_bench.provenance import sha256_file
 from bedrock_bench.results import (
     BOTS_FILE,
@@ -84,6 +84,8 @@ ENV_BOT_CMD = "BBENCH_BOT_CMD"
 
 #: The bot module of the current protocol; any other module flags the run ``bot_protocol_differs`` (rule R2).
 HEADLINE_BOT = "loadbot"
+#: The transport every other server is measured over; any other flags the run ``bot_transport_differs`` (rule R2).
+HEADLINE_TRANSPORT = TRANSPORTS[0]
 
 #: How often waiting loops check for a dead server, a dead bot and new bot events.
 POLL_S = 0.2
@@ -120,7 +122,7 @@ class BotCommand:
 
 
 def bot_command(adapter: ServerAdapter, workload: Workload, machine: Machine) -> BotCommand:
-    """The bot for the adapter's protocol with the workload's flags (rule R2).
+    """The bot for the adapter's protocol and transport with the workload's flags (rule R2).
 
     Raises :class:`bedrock_bench.bots.BotError` when the bot has not been built or fetched.
     """
@@ -129,6 +131,7 @@ def bot_command(adapter: ServerAdapter, workload: Workload, machine: Machine) ->
         workload.bots,
         addr=f"127.0.0.1:{machine.port}",
         csg=workload.server.csg,
+        transport=adapter.transport,
         compat_flags=adapter.bot_compat_flags,
     )
     override = os.environ.get(ENV_BOT_CMD)
@@ -815,6 +818,8 @@ class Session:
         record["interference"]["windows"] = interference_record(self.run_dir, self.origin, windows)
         if self.bot.provenance.get("module") != HEADLINE_BOT:
             self.result.flags.add(Flag.BOT_PROTOCOL_DIFFERS.value)
+        if self.adapter.transport != HEADLINE_TRANSPORT:
+            self.result.flags.add(Flag.BOT_TRANSPORT_DIFFERS.value)
 
     def _collect_health(self) -> None:
         health = self.record["health"]

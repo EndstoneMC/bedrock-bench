@@ -132,6 +132,7 @@ class Flag(StrEnum):
     SETTLE_CAPPED = "settle_capped"
     VIEWS_INCOMPLETE = "views_incomplete"
     BOT_PROTOCOL_DIFFERS = "bot_protocol_differs"
+    BOT_TRANSPORT_DIFFERS = "bot_transport_differs"
     DIFFERENT_BDS_BUILD = "different_bds_build"
     KNOWN_ISSUE = "known_issue"
     UNPUBLISHED_ARTIFACT = "unpublished_artifact"
@@ -166,6 +167,8 @@ PLATFORMS = ("windows", "linux")
 PLACEMENT_KINDS = ("physical", "vcpu")
 GENERATORS = ("vanilla", "custom", "flat")
 ARTIFACT_SOURCES = ("mojang", "pypi", "github", "maven", "web", "build", "local")
+#: How the bots join, as ``transport`` in a version table of a server file. The first is the default.
+TRANSPORTS = ("raknet", "nethernet")
 
 # --------------------------------------------------------------------------------------------------------------------
 # Servers under test

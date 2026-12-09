@@ -7,7 +7,8 @@ starts it, stamps every event with the harness monotonic clock on receipt (``rx_
 on stdin first, so the bot can write its per-bot summaries, then an interrupt, then a kill.
 
 Rule R2 (one bot source, identical flags for every arm) is enforced by :func:`bot_args`: the arguments are derived
-from the workload alone, and only allowlisted compatibility flags may be added per adapter.
+from the workload alone, the transport comes from the server's version table, and only allowlisted compatibility flags
+may be added per adapter.
 """
 
 from __future__ import annotations
@@ -37,7 +38,7 @@ from bedrock_bench import __version__
 from bedrock_bench.adapters.base import ALLOWED_COMPAT
 from bedrock_bench.clock import mono_ns
 from bedrock_bench.config import ConfigError, project_root
-from bedrock_bench.model import ExitCode
+from bedrock_bench.model import TRANSPORTS, ExitCode
 from bedrock_bench.workload import BotParams
 
 log = logging.getLogger(__name__)
@@ -277,20 +278,24 @@ def bot_args(
     *,
     addr: str,
     csg: bool,
+    transport: str = TRANSPORTS[0],
     compat_flags: Iterable[str] = (),
 ) -> list[str]:
     """Bot arguments for a workload.
 
-    Every server gets the same list (rule R2). ``csg`` follows the workload's ``server.csg``; ``compat_flags``
-    come from the adapter and must be in ``ALLOWED_COMPAT``. Booleans are spelled out so the recorded argv states
-    every setting.
+    Every server gets the same list (rule R2). ``csg`` follows the workload's ``server.csg``; ``transport`` is the
+    server's (``raknet`` unless its version table says ``nethernet``); ``compat_flags`` come from the adapter and must
+    be in ``ALLOWED_COMPAT``. Booleans and the transport are spelled out so the recorded argv states every setting.
     """
+    if transport not in TRANSPORTS:
+        raise ConfigError(f"unknown bot transport {transport!r}; use {' or '.join(TRANSPORTS)}")
     compat = sorted(set(compat_flags))
     outside = [f for f in compat if f not in ALLOWED_COMPAT]
     if outside:
         raise ConfigError(f"bot flags outside the compatibility allowlist {sorted(ALLOWED_COMPAT)}: {outside}")
     args = [
         "-addr", addr,
+        "-transport", transport,
         "-n", str(params.n),
         "-prefix", params.prefix,
         "-stagger", f"{params.stagger_ms}ms",

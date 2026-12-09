@@ -27,6 +27,7 @@ from bedrock_bench import config, templates
 from bedrock_bench.model import (
     LOG_LEVELS,
     PLATFORMS,
+    TRANSPORTS,
     Arm,
     ConfigFile,
     Install,
@@ -84,6 +85,19 @@ def pinned_protocol(server: str, version: str) -> int:
     if not isinstance(protocol, int) or isinstance(protocol, bool) or protocol <= 0:
         raise config.ConfigError(f'version "{version}" needs protocol = <network protocol>', file=catalog.path)
     return protocol
+
+
+def pinned_transport(server: str, version: str) -> str:
+    """``transport`` in the version table of ``servers/<server>/server.toml``; ``raknet`` when the table has none."""
+    catalog = config.load_artifacts(server)
+    entry = catalog.versions.get(version)
+    if entry is None:
+        raise config.ConfigError(f"{server} {version} is not pinned, so its transport is unknown", file=catalog.path)
+    transport = entry.meta.get("transport", TRANSPORTS[0])
+    if transport not in TRANSPORTS:
+        choices = " or ".join(f'"{name}"' for name in TRANSPORTS)
+        raise config.ConfigError(f'version "{version}" needs transport = {choices}', file=catalog.path)
+    return transport
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -231,6 +245,11 @@ class ServerAdapter(abc.ABC):
     def protocol(self) -> int:
         """The network protocol of this version; it selects the bot build."""
         return pinned_protocol(self.name, self.arm.version)
+
+    @property
+    def transport(self) -> str:
+        """How the bots join this version: RakNet, or NetherNet for a server that no longer accepts RakNet."""
+        return pinned_transport(self.name, self.arm.version)
 
     @classmethod
     def class_problems(cls) -> list[str]:
