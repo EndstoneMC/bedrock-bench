@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: Apache-2.0
+
+schema = 1
+server = "falcon"
+
+# What `bbench run` measures when it is given no tag.
+[benchmark]
+version = "1.0.7"
+
+# Falcon's release binaries from GitHub (https://github.com/Falcon-MC/Falcon/releases), each checked against the
+# sha256 Falcon publishes next to it. Falcon is LGPL-3.0 and needs no EULA.
+[artifacts]
+source = "github"
+
+# Falcon 1.0.7 speaks Bedrock 1.26.60 (protocol 2225) and accepts NetherNet only.
+[artifacts.version."1.0.7"]
+protocol = 2225
+transport = "nethernet"
+
+[artifacts.version."1.0.7".windows]
+url = "https://github.com/Falcon-MC/Falcon/releases/download/v1.0.7/FalconServer.exe"
+sha256 = "17119bae4504695b4d07e4bc2222f5a85565e8f9816aa9c689ff7d358b935553"
+size = 105550848
+
+[artifacts.version."1.0.7".linux]
+url = "https://github.com/Falcon-MC/Falcon/releases/download/v1.0.7/FalconServer-linux-x64"
+sha256 = "3c521a6540e8285c5a24a9eea42802f0c80b99f9e1139071917acee2dc2d68fb"
+size = 99014896

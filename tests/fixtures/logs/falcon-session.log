@@ -1,0 +1,45 @@
+NO LOG FILE! - setting up server logging...
+[2026-01-01 12:00:00:132 INFO] Loaded 1480 block palette default states
+[2026-01-01 12:00:00:144 INFO] Starting Server
+[2026-01-01 12:00:00:144 INFO] Version: 1.0.7
+[2026-01-01 12:00:00:144 INFO] Commit ID: aa97649eef2d6a06f68434d87b19b6ba9d9e89ca
+[2026-01-01 12:00:00:144 INFO] Configuration: Release
+[2026-01-01 12:00:00:144 INFO] Level Name: bench
+[2026-01-01 12:00:00:144 INFO] Game mode: 0 Survival
+[2026-01-01 12:00:00:144 INFO] Difficulty: 1 EASY
+[2026-01-01 12:00:00:144 WARN] Content logging to console is disabled.  Enable it with content-log-console-output-enabled=true in server.properties
+[2026-01-01 12:00:00:144 INFO]
+
+#####################################################
+#                                                   #
+#               LOADING VANILLA WORLD               #
+#                                                   #
+#####################################################
+[2026-01-01 12:00:00:167 INFO] Opening level 'worlds/bench/db'
+[2026-01-01 12:00:00:208 INFO] Loaded world bench
+[2026-01-01 12:00:00:208 INFO] Pack Stack - None
+[2026-01-01 12:00:00:211 INFO] NetherNet listening for LAN discovery on port 7551
+[2026-01-01 12:00:00:212 INFO] Server started.
+[2026-01-01 12:00:00:212 INFO] ==================== TRANSPORT =======================
+[2026-01-01 12:00:00:212 INFO] Connection type: NetherNet
+[2026-01-01 12:00:00:212 INFO] NetherNet serves its signaling endpoint over plain HTTP on TCP 19672.
+[2026-01-01 12:00:00:212 INFO] ======================================================
+[2026-01-01 12:00:00:250 INFO] Gametime is 2
+[2026-01-01 12:00:05:250 INFO] Gametime is 102
+[2026-01-01 12:00:08:874 INFO] Player connected: 2001:db8::1 9893097119394092788 (14953057623998369120)
+[2026-01-01 12:00:09:156 INFO] Player a00 logged in, uuid 916f55f9-f355-5753-a1a2-e86b3ff0ead4, xuid 
+[2026-01-01 12:00:09:300 INFO] Player a00 spawned
+[2026-01-01 12:00:09:327 INFO] Player connected: 2001:db8::1 8549097101428712528 (14953057623998369121)
+[2026-01-01 12:00:09:342 INFO] Player a01 logged in, uuid e9c6dbbe-1306-507e-984f-02a097b59677, xuid 
+[2026-01-01 12:00:09:450 INFO] Player a01 spawned
+[2026-01-01 12:00:10:250 INFO] Gametime is 202
+[2026-01-01 12:00:11:417 INFO] Gave resistance * 255 to a00 for an infinite duration
+[2026-01-01 12:00:12:217 INFO] Teleported a00 to 1280.50, 300.00, 1280.50
+[2026-01-01 12:00:15:250 INFO] Gametime is 302
+[2026-01-01 12:00:40:721 WARN] NetherNet connection 2001:db8::1 8549097101428712528 (14953057623998369121) failed: UnreliableDataChannel closed by remote peer
+[2026-01-01 12:00:40:749 INFO] Saved player data for a01
+[2026-01-01 12:00:40:749 INFO] a01 disconnected, reason: Disconnected
+[2026-01-01 12:00:41:748 INFO] Stopping the server
+[2026-01-01 12:00:41:798 INFO] Shutting down...
+[2026-01-01 12:00:41:798 INFO] Saving level bench
+[2026-01-01 12:00:41:806 INFO] Server stopped.

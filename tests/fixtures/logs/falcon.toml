@@ -1,0 +1,63 @@
+# Synthetic console lines in Falcon's format (BDS's line shape, the same on Windows and Linux), one per dialect role.
+# The adapter tests and the adapter contract test check every sample against the adapter's Dialect:
+#   ready            Dialect.ready matches the stripped text
+#   version          Dialect.version yields `value`
+#   player_in_world  Dialect.player_in_world yields `value`
+#   tick             Dialect.tick_re yields `value`
+#   level            the prefix yields the normalised level `value`
+#   strip            the stripped text equals `value`
+#   not_benign       an error-level line that Dialect.benign must not accept
+# falcon-session.log is a whole synthetic session in the same format.
+adapter = "falcon"
+
+[[sample]]
+role = "ready"
+line = "[2026-01-01 12:00:00:212 INFO] Server started."
+
+[[sample]]
+role = "version"
+line = "[2026-01-01 12:00:00:144 INFO] Version: 1.0.7"
+value = "1.0.7"
+
+[[sample]]
+role = "player_in_world"
+line = "[2026-01-01 12:00:09:300 INFO] Player a00 spawned"
+value = "a00"
+
+[[sample]]
+role = "player_in_world"
+line = "[2026-01-01 12:00:09:156 INFO] Player a00 logged in, uuid 916f55f9-f355-5753-a1a2-e86b3ff0ead4, xuid "
+
+[[sample]]
+role = "tick"
+line = "[2026-01-01 12:00:05:250 INFO] Gametime is 102"
+value = 102
+
+[[sample]]
+role = "level"
+line = "[2026-01-01 12:00:00:144 WARN] Content logging to console is disabled.  Enable it with content-log-console-output-enabled=true in server.properties"
+value = "warn"
+
+[[sample]]
+role = "level"
+line = "[2026-01-01 12:00:40:000 ERROR] The server stopped on an error: out of memory"
+value = "error"
+
+[[sample]]
+role = "level"
+line = "[2026-01-01 12:00:00:000 TRACE] Loaded 1480 block palette default states"
+value = "debug"
+
+[[sample]]
+role = "strip"
+line = "NO LOG FILE! - setting up server logging..."
+value = "setting up server logging..."
+
+[[sample]]
+role = "strip"
+line = "[2026-01-01 12:00:00:212 INFO] Connection type: NetherNet"
+value = "Connection type: NetherNet"
+
+[[sample]]
+role = "not_benign"
+line = "[2026-01-01 12:00:40:000 ERROR] The server stopped on an error: out of memory"
